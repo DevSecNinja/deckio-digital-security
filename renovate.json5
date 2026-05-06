@@ -13,4 +13,10 @@
     "github>DevSecNinja/.github//.renovate/packageRules.json5",
     "github>DevSecNinja/.github//.renovate/semanticCommits.json5",
   ],
+  packageRules: [
+    {
+      matchPackageNames: ["/^@deckio\\//"],
+      enabled: false,
+    },
+  ],
 }
