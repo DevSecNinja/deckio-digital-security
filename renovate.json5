@@ -15,7 +15,7 @@
   ],
   packageRules: [
     {
-      matchPackageNames: ["@deckio/*"],
+      matchPackageNames: ["@deckio/deck-engine"],
       enabled: false,
     },
   ],
