@@ -3,3 +3,7 @@ dist
 .vite
 .github/eyes/
 assets/
+
+# OS / process crash dumps
+core
+core.*
