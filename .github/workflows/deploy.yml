@@ -28,6 +28,8 @@ jobs:
       deployments: write
       issues: write
       pull-requests: write
+      pages: write
+      id-token: write
     with:
       # renovate: datasource=node-version depName=node
       node-version: "24"
