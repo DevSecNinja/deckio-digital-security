@@ -192,10 +192,9 @@
 
 /* ── Buildable, revealed parts ── */
 .door {
-  fill: var(--background);
+  fill: var(--ms-blue-dark);
   stroke: var(--ms-blue-light);
   stroke-width: 1.5;
-  stroke-opacity: 0.5;
 }
 
 .lockBody {
