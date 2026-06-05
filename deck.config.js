@@ -7,6 +7,7 @@ import IdentitySlide from "./src/slides/IdentitySlide.jsx";
 import DataGovernanceSlide from "./src/slides/DataGovernanceSlide.jsx";
 import BaselineSlide from "./src/slides/BaselineSlide.jsx";
 import CultureSlide from "./src/slides/CultureSlide.jsx";
+import StorySlide from "./src/slides/StorySlide.jsx";
 import NextStepsSlide from "./src/slides/NextStepsSlide.jsx";
 import SourcesSlide from "./src/slides/SourcesSlide.jsx";
 import ThankYouSlide from "./src/slides/ThankYouSlide.jsx";
@@ -33,6 +34,7 @@ export default {
     DataGovernanceSlide,
     BaselineSlide,
     CultureSlide,
+    StorySlide,
     NextStepsSlide,
     SourcesSlide,
     ThankYouSlide,
