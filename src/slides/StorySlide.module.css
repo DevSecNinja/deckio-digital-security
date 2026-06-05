@@ -73,28 +73,29 @@
   max-width: 720px;
 }
 
-/* ── Two-column layout: persistent vault + revealing steps ── */
+/* ── Two-column layout: building house + revealing steps ── */
 .layout {
   display: grid;
-  grid-template-columns: 280px 1fr;
+  grid-template-columns: 320px 1fr;
   gap: 28px;
-  align-items: start;
+  align-items: center;
 }
 
-/* ── The crown jewels / safe (always visible) ── */
-.vault {
+/* ── The house that builds up, click by click ── */
+.stage {
+  margin: 0;
   position: relative;
-  overflow: hidden;
   background: var(--secondary);
   border: 1px solid var(--border);
   border-radius: 10px;
-  padding: 28px 24px;
+  padding: 18px 18px 16px;
   display: flex;
   flex-direction: column;
   gap: 10px;
+  overflow: hidden;
 }
 
-.vault::before {
+.stage::before {
   content: "";
   position: absolute;
   left: 0;
@@ -105,38 +106,100 @@
   opacity: 0.9;
 }
 
-.vaultIcon {
-  font-size: 40px;
-  line-height: 1;
+.house {
+  width: 100%;
+  height: auto;
+  display: block;
 }
 
-.jewels {
-  position: absolute;
-  top: 22px;
-  right: 22px;
-  font-size: 22px;
-  line-height: 1;
+/* ── Static house structure ── */
+.ground {
+  stroke: var(--border);
+  stroke-width: 2;
 }
 
-.vaultTitle {
-  font-size: 18px;
-  font-weight: 800;
-  color: var(--foreground);
-  letter-spacing: -0.3px;
+.roof {
+  fill: var(--ms-blue-dark);
+  stroke: var(--ms-blue);
+  stroke-width: 1.5;
 }
 
-.vaultDetail {
-  font-size: 13px;
+.wall {
+  fill: var(--background);
+  stroke: var(--border);
+  stroke-width: 1.5;
+}
+
+.doorway {
+  fill: #0d0d0d;
+}
+
+.safe {
+  fill: var(--secondary);
+  stroke: var(--ms-blue);
+  stroke-width: 1.5;
+}
+
+.safeDial {
+  fill: none;
+  stroke: var(--ms-blue);
+  stroke-width: 1.5;
+}
+
+.glyph {
+  /* emoji glyphs rendered inside the SVG */
+}
+
+/* ── Buildable, revealed parts ── */
+.door {
+  fill: #2a2a2a;
+  stroke: var(--border);
+  stroke-width: 1.5;
+}
+
+.knob {
+  fill: var(--ms-blue-light);
+}
+
+.intrudePath {
+  stroke: #e06666;
+  stroke-width: 2;
+  stroke-dasharray: 4 3;
+}
+
+.fence {
+  stroke: var(--muted-foreground);
+  stroke-width: 2;
+  opacity: 0.85;
+}
+
+.dome {
+  fill: rgba(0, 120, 212, 0.08);
+  stroke: var(--ms-blue);
+  stroke-width: 1.5;
+  stroke-dasharray: 5 4;
+}
+
+.part {
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.partOn {
+  opacity: 1;
+}
+
+.caption {
+  font-size: 12px;
   font-weight: 400;
   color: var(--muted-foreground);
-  line-height: 1.6;
+  line-height: 1.5;
+  text-align: center;
 }
 
-.vaultNote {
-  margin-top: 4px;
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--accent);
+.caption strong {
+  color: var(--foreground);
+  font-weight: 700;
 }
 
 /* ── Revealing defense layers ── */
