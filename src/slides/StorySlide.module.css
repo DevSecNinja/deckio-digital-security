@@ -120,62 +120,107 @@
 
 .roof {
   fill: var(--ms-blue-dark);
-  stroke: var(--ms-blue);
+  stroke: var(--ms-blue-light);
   stroke-width: 1.5;
+  stroke-linejoin: round;
 }
 
 .wall {
-  fill: var(--background);
-  stroke: var(--border);
+  fill: var(--secondary);
+  stroke: var(--ms-blue-light);
   stroke-width: 1.5;
+  stroke-opacity: 0.5;
 }
 
 .doorway {
-  fill: #0d0d0d;
+  fill: #0a0a0a;
 }
 
-.safe {
+.safeBody {
   fill: var(--secondary);
-  stroke: var(--ms-blue);
+  stroke: var(--ms-blue-light);
   stroke-width: 1.5;
 }
 
-.safeDial {
+.safeInset {
   fill: none;
-  stroke: var(--ms-blue);
-  stroke-width: 1.5;
+  stroke: var(--border);
+  stroke-width: 1;
 }
 
-.glyph {
-  /* emoji glyphs rendered inside the SVG */
+.jewel {
+  fill: var(--ms-blue-light);
+}
+
+/* ── Consistent line-art icon styles ── */
+.ico {
+  fill: none;
+  stroke: var(--foreground);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.icoAccent {
+  fill: none;
+  stroke: var(--ms-blue-light);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.icoFill {
+  fill: var(--ms-blue-light);
+}
+
+.danger {
+  fill: none;
+  stroke: #e06666;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.dangerDash {
+  fill: none;
+  stroke: #e06666;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 4 3;
 }
 
 /* ── Buildable, revealed parts ── */
 .door {
-  fill: #2a2a2a;
-  stroke: var(--border);
+  fill: var(--background);
+  stroke: var(--ms-blue-light);
   stroke-width: 1.5;
+  stroke-opacity: 0.5;
 }
 
-.knob {
-  fill: var(--ms-blue-light);
-}
-
-.intrudePath {
-  stroke: #e06666;
+.lockBody {
+  fill: var(--secondary);
+  stroke: var(--foreground);
   stroke-width: 2;
-  stroke-dasharray: 4 3;
+}
+
+.shield {
+  fill: rgba(0, 120, 212, 0.12);
+  stroke: var(--ms-blue-light);
+  stroke-width: 2;
+  stroke-linejoin: round;
 }
 
 .fence {
   stroke: var(--muted-foreground);
   stroke-width: 2;
-  opacity: 0.85;
+  stroke-linecap: round;
+  opacity: 0.8;
 }
 
 .dome {
-  fill: rgba(0, 120, 212, 0.08);
-  stroke: var(--ms-blue);
+  fill: rgba(0, 120, 212, 0.07);
+  stroke: var(--ms-blue-light);
   stroke-width: 1.5;
   stroke-dasharray: 5 4;
 }
