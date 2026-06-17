@@ -24,9 +24,6 @@
   "customizations": {
     "vscode": {
       "extensions": [
-        // GitHub Copilot — drive the deck with natural language prompts
-        "GitHub.copilot",
-        "GitHub.copilot-chat",
         // Git essentials for GitOps workflow
         "eamodio.gitlens",
         "mhutchie.git-graph",
