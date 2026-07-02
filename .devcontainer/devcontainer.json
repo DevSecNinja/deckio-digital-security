@@ -2,7 +2,7 @@
 // README at: https://github.com/devcontainers/templates/tree/main/src/javascript-node
 {
   "name": "DECKIO Presentation",
-  "image": "ghcr.io/devsecninja/dotfiles-devcontainer:latest",
+  "image": "ghcr.io/devsecninja/dotfiles-devcontainer:v0.6.0@sha256:238aec66927da1d67f7f7225123c1d207f7c01c93d451fab7189c94d53453940",
 
   // Forward Vite dev server and auto-open in Simple Browser for live hot-reload preview
   "forwardPorts": [5173],
