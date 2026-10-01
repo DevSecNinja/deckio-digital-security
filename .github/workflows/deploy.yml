@@ -34,7 +34,7 @@ jobs:
       # renovate: datasource=node-version depName=node
       node-version: "24"
       # renovate: datasource=npm depName=wrangler
-      wrangler-version: "4.132.0"
+      wrangler-version: "4.143.0"
       artifact-path: "dist"
       build-command: npm run build
       github-pages: false
