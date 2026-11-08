@@ -9,7 +9,6 @@ on:
   pull_request:
     types:
       - opened
-      - edited
       - synchronize
       - reopened
       - closed
@@ -19,6 +18,12 @@ on:
 
 permissions:
   contents: read
+
+# Supersede stale PR runs; production runs on main queue instead of being
+# cancelled mid-deploy.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   pages:

@@ -1,0 +1,4 @@
+# Paths Config Sync must not overwrite (exact paths relative to repo root).
+
+# Repo-specific packageRules (disables @deckio/deck-engine updates).
+renovate.json5
