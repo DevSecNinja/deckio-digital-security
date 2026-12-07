@@ -1,0 +1,54 @@
+---
+# Lint caller that repo-steward adds to private repos without one (rule
+# baseline/required-file#lint, policy/baseline.toml [[files]]). It follows
+# DevSecNinja/.github workflow-templates/lint.yml and
+# docs/workflow-trigger-conventions.md, set up for GitHub Free, where private
+# repos pay for Actions minutes and have no code scanning. Public repos get
+# lint.yml. Renovate keeps the pin and the mise version current.
+name: Lint
+
+# Pull requests only: without SARIF upload there is no code scanning baseline
+# to refresh on the default branch, and the PR run already covered the commit.
+on:
+  # gitleaks scans only the PR's own commits here; secret-scan.yml scans the
+  # full history (DevSecNinja/.github#520) and reports it in its job summary.
+  pull_request:
+
+permissions:
+  contents: read
+
+# A newer push to a PR cancels its running run.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    uses: DevSecNinja/.github/.github/workflows/lint.yml@56abff363111ceb649936346e3c971ccfad39e70 # v6.0.0
+    permissions:
+      contents: read
+      # Requested by the reusable workflow; unused without SARIF upload.
+      security-events: write
+    with:
+      # renovate: datasource=github-releases depName=jdx/mise
+      mise-version: "2026.11.9"
+      # One billed `all linters` job instead of one job per linter (the
+      # reusable workflow's `auto` default for private repos, made explicit).
+      lint-job-mode: single
+      # No code scanning on private GitHub Free repos: gate on exit codes.
+      upload-sarif: false
+      # A failing linter or scanner fails the run, so a gap can't look green
+      # (owner decision, T332).
+      lint-fail-on-error: true
+      # Without code scanning, no merge protection can block on zizmor's
+      # alerts: the `zizmor gate` job fails the run on high-severity,
+      # high-confidence findings instead (T332).
+      lint-zizmor-blocking: true
+      # The linters run from the repo's own mise config (.mise.toml): pin the
+      # tools it needs there. Every linter is on by default; turning off
+      # gitleaks, trivy, zizmor or checkov needs a repo-steward exception
+      # (rule security/ci-scanners).
+      # Spec Kit output (vendored scripts) is not linted, as the central dprint
+      # and yamlfmt configs exclude .specify/**. The linters stay on for the rest.
+      lint-shellcheck-exclude: ".specify/*"
+      lint-shfmt-exclude: ".specify/*"
