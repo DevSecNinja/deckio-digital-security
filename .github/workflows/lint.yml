@@ -31,7 +31,7 @@ jobs:
       security-events: write
     with:
       # renovate: datasource=github-releases depName=jdx/mise
-      mise-version: "2026.11.9"
+      mise-version: "2026.12.3"
       # One billed `all linters` job instead of one job per linter (the
       # reusable workflow's `auto` default for private repos, made explicit).
       lint-job-mode: single
