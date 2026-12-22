@@ -71,6 +71,11 @@ export default function SourcesSlide({ index }) {
             </div>
           ))}
         </div>
+
+        <p className={styles.footnote}>
+          Microsoft and Microsoft Elevate are trademarks of the Microsoft group
+          of companies.
+        </p>
       </div>
 
       <BottomBar text="Digital Security for Nonprofit Leaders" />
