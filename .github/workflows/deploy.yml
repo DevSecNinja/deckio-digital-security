@@ -28,7 +28,7 @@ concurrency:
 
 jobs:
   pages:
-    uses: DevSecNinja/.github/.github/workflows/pages.yml@9c281b38f863550ddff25df04e6fda0b9b23d00c # v3.3.0
+    uses: DevSecNinja/.github/.github/workflows/pages.yml@be4ad185104ac024876f6a1db398786a5511d435 # v6.1.0
     permissions:
       contents: read
       deployments: write
