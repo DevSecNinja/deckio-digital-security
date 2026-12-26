@@ -29,7 +29,7 @@ concurrency:
 
 jobs:
   lint:
-    uses: DevSecNinja/.github/.github/workflows/lint.yml@56abff363111ceb649936346e3c971ccfad39e70 # v6.0.0
+    uses: DevSecNinja/.github/.github/workflows/lint.yml@be4ad185104ac024876f6a1db398786a5511d435 # v6.1.0
     permissions:
       contents: read
       security-events: write
