@@ -40,7 +40,7 @@ jobs:
       # renovate: datasource=node-version depName=node
       node-version: "26"
       # renovate: datasource=npm depName=wrangler
-      wrangler-version: "4.157.0"
+      wrangler-version: "4.177.0"
       artifact-path: "dist"
       build-command: npm run build
       # Build on pull requests too, so dependency updates are checked beyond npm ci.
