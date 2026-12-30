@@ -13,4 +13,12 @@
     "github>DevSecNinja/.github//.renovate/packageRules.json5",
     "github>DevSecNinja/.github//.renovate/semanticCommits.json5",
   ],
+  // npm 12 defaults to allow-remote=none and then refuses registry tarballs of
+  // packages that declare bundleDependencies (@tailwindcss/oxide-wasm32-wasi),
+  // so Renovate cannot update package-lock.json (EALLOWREMOTE). Keep Renovate
+  // on npm 11, which CI also uses, until a fixed npm 12 is released:
+  // https://github.com/npm/cli/issues/9800
+  constraints: {
+    npm: "<12",
+  },
 }
