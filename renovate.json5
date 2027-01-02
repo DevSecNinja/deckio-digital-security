@@ -19,6 +19,6 @@
   // on npm 11, which CI also uses, until a fixed npm 12 is released:
   // https://github.com/npm/cli/issues/9800
   constraints: {
-    npm: "<12",
+    npm: "11.21.3",
   },
 }
